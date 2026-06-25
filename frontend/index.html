@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>WebRTC Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: monospace; background: #111; color: #eee; padding: 20px; }
+    h1 { margin-bottom: 16px; font-size: 1.2rem; color: #7cf; }
+
+    #controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    input { padding: 6px 10px; background: #222; border: 1px solid #444; color: #eee; border-radius: 4px; }
+    button { padding: 6px 14px; background: #2a5; border: none; color: #fff; border-radius: 4px; cursor: pointer; }
+    button:disabled { background: #444; cursor: not-allowed; }
+    button.danger { background: #a33; }
+
+    #videos { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    video { width: 320px; height: 240px; background: #000; border: 1px solid #333; border-radius: 4px; }
+
+    #stats-panel { background: #1a1a1a; border: 1px solid #333; border-radius: 4px; padding: 12px; margin-bottom: 16px; }
+    #stats-panel h2 { font-size: 0.9rem; color: #fa0; margin-bottom: 8px; }
+    #stats-output { font-size: 0.78rem; color: #9f9; white-space: pre; line-height: 1.5; }
+
+    #log { background: #0d0d0d; border: 1px solid #333; border-radius: 4px; padding: 10px; height: 180px; overflow-y: auto; }
+    #log h2 { font-size: 0.9rem; color: #fa0; margin-bottom: 6px; }
+    .log-line { font-size: 0.76rem; line-height: 1.6; }
+    .log-line.send { color: #7cf; }
+    .log-line.recv { color: #afc; }
+    .log-line.info { color: #fa8; }
+    .log-line.err  { color: #f55; }
+  </style>
+</head>
+<body>
+  <h1>WebRTC Demo — Sinalização via Django Channels</h1>
+
+  <div id="controls">
+    <input id="room-input" type="text" placeholder="Nome da sala" value="demo" />
+    <button id="btn-join">Entrar na sala</button>
+    <button id="btn-call" disabled>Iniciar chamada</button>
+    <button id="btn-leave" class="danger" disabled>Sair</button>
+    <button id="btn-stats" disabled>Atualizar métricas</button>
+  </div>
+
+  <div id="videos">
+    <div>
+      <div style="font-size:0.75rem;color:#888;margin-bottom:4px">Local</div>
+      <video id="local-video" autoplay muted playsinline></video>
+    </div>
+    <div>
+      <div style="font-size:0.75rem;color:#888;margin-bottom:4px">Remoto</div>
+      <video id="remote-video" autoplay playsinline></video>
+    </div>
+  </div>
+
+  <div id="stats-panel">
+    <h2>Métricas (getStats)</h2>
+    <pre id="stats-output">— aguardando conexão —</pre>
+  </div>
+
+  <div id="log">
+    <h2>Log de sinalização</h2>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
