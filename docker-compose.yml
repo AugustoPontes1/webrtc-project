@@ -1,15 +1,30 @@
+# DOCKER COMPOSE — Orquestração da demo WebRTC
+# ===============================================
+#
+# Serviços:
+#   django  → servidor de sinalização (Django + Channels + Daphne)
+#   coturn  → servidor STUN/TURN para NAT traversal
+#
+# Fluxo:
+#   1. O browser abre http://localhost:8000 → servido pelo Django
+#   2. O browser abre ws://localhost:8000/ws/room/<sala>/ → WebSocket de sinalização
+#   3. Durante ICE gathering, o browser consulta o COTURN (porta 3478)
+#      para descobrir seu IP público (STUN) ou alocar um relay (TURN)
+
 services:
   django:
     build: ./backend
     ports:
-      - "8000:8000"
+      - "8000:8000"      # HTTP + WebSocket — tudo na mesma porta via Daphne
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings
     depends_on:
-      - coturn
+      - coturn            # garante que o TURN está pronto antes do Django subir
 
   coturn:
     image: coturn/coturn:latest
+    # network_mode: host é necessário para o COTURN enxergar o IP real da máquina
+    # e conseguir alocar candidatos relay corretamente em ambiente local
     network_mode: host
     volumes:
       - ./coturn/turnserver.conf:/etc/coturn/turnserver.conf
